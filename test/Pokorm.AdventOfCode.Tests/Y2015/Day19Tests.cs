@@ -11,10 +11,14 @@ public class Day19Tests(ILogger<Day19> logger) : DayTestBase
 
         var result = day.Solve(LinesFromSample(
                 """
-                ...
+                H => HO
+                H => OH
+                O => HH
+                
+                HOH
                 """));
 
-        Assert.Equal(-1, result);
+        Assert.Equal(4, result);
     }
 
     [Fact]
@@ -26,7 +30,9 @@ public class Day19Tests(ILogger<Day19> logger) : DayTestBase
 
         var result = day.Solve(LinesForDay(day));
 
-        Assert.Equal(-1, result);
+        // > 470
+        // > 534
+        Assert.Equal(576, result);
     }
 
     /*[Fact]
