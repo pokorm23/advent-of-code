@@ -20,9 +20,14 @@ public class Day01(ILogger<Day01> logger)
     public long SolveBonus(string[] lines)
     {
         var data = Parse(lines);
-
-        var result = 0;
-
+ 
+        var counts = data.Ids.GroupBy(x => x)
+                         .OrderBy(x => x.Count())
+                         .Take(3)
+                         .ToList();
+        
+        var result = counts.Aggregate(1, (a,b) => a*b.Key);
+ 
         return result;
     }
 
