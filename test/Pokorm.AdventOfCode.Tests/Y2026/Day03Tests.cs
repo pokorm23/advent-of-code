@@ -5,77 +5,7 @@ namespace Pokorm.AdventOfCode.Tests.Y2026;
 public class Day03Tests(ILogger<Day03> logger) : DayTestBase
 {
     [Theory]
-    [InlineData("""
-                #...#
-                .....
-                .....
-                .....
-                #...#
-                """, 1)]
-    [InlineData("""
-                .#..#
-                .....
-                .....
-                .#..#
-                .....
-                """, 1)]
-    [InlineData("""
-                .....
-                .....
-                .##..
-                .##..
-                .....
-                """, 1)]
-    [InlineData("""
-                #.###
-                .##.#
-                ##.##
-                .#.#.
-                .##.#
-                """, 1)]
-    [InlineData("""
-                #..#
-                .##.
-                .##.
-                #..#
-                """, 2)]
-    [InlineData("""
-                #...#
-                .....
-                ..#.#
-                .....
-                #.#.#
-                """, 2)]
-    [InlineData("""
-                #...#..
-                .......
-                ..#...#
-                .......
-                #...#..
-                .......
-                ..#...#
-                """, 2)]
-    [InlineData("""
-                .##..
-                .##.#
-                .....
-                #.##.
-                ..##.
-                """, 2)]
-    [InlineData("""
-                #.#.#
-                .....
-                #.#.#
-                .....
-                #.#.#
-                """, 5)]
-    [InlineData("""
-                #####
-                #####
-                #####
-                #####
-                #####
-                """, 30)]
+    [MemberData(nameof(PartOneData))]
     public void PartOne_1(string input, int squares)
     {
         var day = new Day03(logger);
@@ -97,17 +27,15 @@ public class Day03Tests(ILogger<Day03> logger) : DayTestBase
         Assert.Equal(303, result);
     }
 
-    /*[Fact]
-    public void PartTwo_1()
+    [Theory]
+    [MemberData(nameof(PartTwoData))]
+    public void PartTwo_1(string input, int squares)
     {
         var day = new Day03(logger);
 
-        var result = day.SolveBonus(LinesFromSample(
-                """
-                ...
-                """));
+        var result = day.SolveBonus(LinesFromSample(input));
 
-        Assert.Equal(-1, result);
+        Assert.Equal(squares, result);
     }
 
     [Fact]
@@ -119,6 +47,152 @@ public class Day03Tests(ILogger<Day03> logger) : DayTestBase
 
         var result = day.SolveBonus(LinesForDay(day));
 
-        Assert.Equal(-1, result);
-    }*/
+        Assert.Equal(1147, result);
+    }
+    
+    
+    public static TheoryData<string, int> PartOneData =>
+        new ()
+        {
+            {"""
+             #...#
+             .....
+             .....
+             .....
+             #...#
+             """, 1},
+            {"""
+                        .#..#
+                        .....
+                        .....
+                        .#..#
+                        .....
+                        """, 1},
+            {"""
+                        .....
+                        .....
+                        .##..
+                        .##..
+                        .....
+                        """, 1},
+            {"""
+                        #.###
+                        .##.#
+                        ##.##
+                        .#.#.
+                        .##.#
+                        """, 1},
+            {"""
+                        #..#
+                        .##.
+                        .##.
+                        #..#
+                        """, 2},
+            {"""
+                        #...#
+                        .....
+                        ..#.#
+                        .....
+                        #.#.#
+                        """, 2},
+            {"""
+                        #...#..
+                        .......
+                        ..#...#
+                        .......
+                        #...#..
+                        .......
+                        ..#...#
+                        """, 2},
+            {"""
+                        .##..
+                        .##.#
+                        .....
+                        #.##.
+                        ..##.
+                        """, 2},
+            {"""
+                        #.#.#
+                        .....
+                        #.#.#
+                        .....
+                        #.#.#
+                        """, 5},
+            {"""
+                        #####
+                        #####
+                        #####
+                        #####
+                        #####
+                        """, 30},
+        };
+    
+     public static TheoryData<string, int> PartTwoData =>
+        new ()
+        {
+            {"""
+             #...#
+             .....
+             .....
+             .....
+             #...#
+             """, 1},
+            {"""
+                        .#...
+                        ....#
+                        .....
+                        #....
+                        ...#.
+                        """, 1},
+            {"""
+                        ..#..
+                        .....
+                        #...#
+                        .....
+                        ..#..
+                        """, 1},
+            {"""
+                        ....#..
+                        .......
+                        #......
+                        .......
+                        ......#
+                        .......
+                        ..#....
+                        """, 1},
+            {"""
+                        #..#..#
+                        .......
+                        .......
+                        #..#..#
+                        .......
+                        .......
+                        #..#..#
+                        """, 6},
+            {"""
+                        ..#....
+                        ....#..
+                        .#....#
+                        ...#...
+                        #....#.
+                        ..#....
+                        ....#..
+                        """, 6},
+            {"""
+                        #.###
+                        .##.#
+                        ##.##
+                        .#.#.
+                        .##.#
+                        """, 5},
+            {"""
+                        #######
+                        #######
+                        #######
+                        #######
+                        #######
+                        #######
+                        #######
+                        """, 196},
+        };
 }

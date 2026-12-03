@@ -5,7 +5,11 @@ namespace Pokorm.AdventOfCode.Y2026.Days;
 // https://adventofcode.com/2026/day/3
 public class Day03(ILogger<Day03> logger)
 {
-    public long Solve(string[] lines)
+    public long Solve(string[] lines) => Solve(lines, false);
+
+    public long SolveBonus(string[] lines) => Solve(lines, true);
+
+    public long Solve(string[] lines, bool bonus)
     {
         var data = Parse(lines);
         var g = data.Grid;
@@ -13,48 +17,32 @@ public class Day03(ILogger<Day03> logger)
 
         Debug.Assert(g.Height == g.Width);
 
-        foreach (var (c, p) in g.Values)
+        var dirs = new Coord[3];
+
+        foreach (var (c, p) in g.Values.Where(x => x.Value is GridPoint.Tree))
         {
-            if (p != GridPoint.Tree)
+            for (var dx = 1; dx < g.Width; dx++)
             {
-                continue;
-            }
-
-            for (var l = 1; ; l++)
-            {
-                var dv = new Vector(l, l);
-                
-                if (g.TryGetCoordInDirection(c, dv) is null)
+                for (var dy = 0; dy < g.Height; dy++)
                 {
-                    break;
-                }
-                
-                List<Vector> dirs =
-                [
-                    dv,
-                    new (0, l),
-                    new (l, 0)
-                ];
+                    if (!bonus && dy > 0)
+                    {
+                        break;
+                    }
 
-                var potencials = dirs.Select(x => g.TryGetCoordInDirection(c, x)).ToList();
+                    dirs[0] = new Coord(c.X + dx, dy + c.Y);
+                    dirs[1] = new Coord(c.X + dx - dy, dy + dx + c.Y);
+                    dirs[2] = new Coord(c.X + -dy, dx + c.Y);
 
-                if (potencials.All(cc => cc is not null && g.Values[cc.Value] == GridPoint.Tree))
-                {
-                    s++;
+                    if (dirs.All(cc => g.IsIn(cc) && g.Values[cc] == GridPoint.Tree))
+                    {
+                        s++;
+                    }
                 }
             }
         }
 
         return s;
-    }
-
-    public long SolveBonus(string[] lines)
-    {
-        var data = Parse(lines);
-
-        var result = 0;
-
-        return result;
     }
 
     private static DayData Parse(string[] lines)

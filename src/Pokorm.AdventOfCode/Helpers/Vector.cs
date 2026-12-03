@@ -32,6 +32,8 @@ public record struct Vector(long X, long Y)
 
     public static Vector[] All = [ ..Directional, ..Diagonal ];
 
+    public static Vector operator +(Vector a, Vector b) => new Vector(a.X + b.X, a.Y + b.Y);
+
     public static Vector operator -(Vector c) => c * -1;
 
     public static Vector operator *(Vector c, long scale) => new Vector(c.X * scale, c.Y * scale);
