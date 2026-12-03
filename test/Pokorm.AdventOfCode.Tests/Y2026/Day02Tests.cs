@@ -1,20 +1,22 @@
+using System.Runtime.InteropServices;
 using Pokorm.AdventOfCode.Y2026.Days;
 
 namespace Pokorm.AdventOfCode.Tests.Y2026;
 
 public class Day02Tests(ILogger<Day02> logger) : DayTestBase
 {
-    [Fact]
-    public void PartOne_1()
+    [Theory]
+    [InlineData("obbvb", 16)]
+    [InlineData("roygbv", 11)]
+    [InlineData("vbgyor", 30)]
+    [InlineData("vvvvvv", 35)]
+    public void PartOne_1(string input, int expected)
     {
         var day = new Day02(logger);
 
-        var result = day.Solve(LinesFromSample(
-                """
-                ...
-                """));
+        var result = day.Solve(LinesFromSample(input));
 
-        Assert.Equal(-1, result);
+        Assert.Equal(expected, result);
     }
 
     [Fact]
@@ -26,7 +28,7 @@ public class Day02Tests(ILogger<Day02> logger) : DayTestBase
 
         var result = day.Solve(LinesForDay(day));
 
-        Assert.Equal(-1, result);
+        Assert.Equal(3337, result);
     }
 
     /*[Fact]
