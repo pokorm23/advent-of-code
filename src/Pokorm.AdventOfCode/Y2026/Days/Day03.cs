@@ -6,10 +6,37 @@ public class Day03(ILogger<Day03> logger)
     public long Solve(string[] lines)
     {
         var data = Parse(lines);
+        var g = data.Grid;
+        var s = 0L;
 
-        var result = 0;
+        foreach (var (c, p) in g.Values)
+        {
+            if (p != GridPoint.Tree)
+            {
+                continue;
+            }
 
-        return result;
+            var diagC = g.TryGetCoordInDirection(c, Vector.BottomRigth);
+
+            while (diagC is not null)
+            {
+                List<Coord> potencials =
+                [
+                    diagC.Value,
+                    new (diagC.Value.X, c.Y),
+                    new (c.X, diagC.Value.Y)
+                ];
+
+                if (potencials.All(cc => g.Values[cc] == GridPoint.Tree))
+                {
+                    s++;
+                }
+
+                diagC = g.TryGetCoordInDirection(diagC.Value, Vector.BottomRigth);
+            }
+        }
+
+        return s;
     }
 
     public long SolveBonus(string[] lines)
@@ -21,13 +48,18 @@ public class Day03(ILogger<Day03> logger)
         return result;
     }
 
-    static DayData Parse(string[] lines)
+    private static DayData Parse(string[] lines)
     {
-        return new DayData();
+        var grid = Parser.ParseValuedGrid<GridPoint>(lines,
+            c => c == '#' ? GridPoint.Tree : GridPoint.Ground);
+
+        return new DayData(grid);
     }
 
-    record DayData()
-    {
+    private record DayData(Grid<GridPoint> Grid) { }
 
+    private enum GridPoint
+    {
+        Tree, Ground
     }
 }

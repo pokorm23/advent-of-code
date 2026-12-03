@@ -4,17 +4,85 @@ namespace Pokorm.AdventOfCode.Tests.Y2026;
 
 public class Day03Tests(ILogger<Day03> logger) : DayTestBase
 {
-    [Fact]
-    public void PartOne_1()
+    [Theory]
+    [InlineData("""
+                #...#
+                .....
+                .....
+                .....
+                #...#
+                """, 1)]
+    [InlineData("""
+                .#..#
+                .....
+                .....
+                .#..#
+                .....
+                """, 1)]
+    [InlineData("""
+                .....
+                .....
+                .##..
+                .##..
+                .....
+                """, 1)]
+    [InlineData("""
+                #.###
+                .##.#
+                ##.##
+                .#.#.
+                .##.#
+                """, 1)]
+    [InlineData("""
+                #..#
+                .##.
+                .##.
+                #..#
+                """, 2)]
+    [InlineData("""
+                #...#
+                .....
+                ..#.#
+                .....
+                #.#.#
+                """, 2)]
+    [InlineData("""
+                #...#..
+                .......
+                ..#...#
+                .......
+                #...#..
+                .......
+                ..#...#
+                """, 2)]
+    [InlineData("""
+                .##..
+                .##.#
+                .....
+                #.##.
+                ..##.
+                """, 2)]
+    [InlineData("""
+                #.#.#
+                .....
+                #.#.#
+                .....
+                #.#.#
+                """, 5)]
+    [InlineData("""
+                #####
+                #####
+                #####
+                #####
+                #####
+                """, 30)]
+    public void PartOne_1(string input, int squares)
     {
         var day = new Day03(logger);
 
-        var result = day.Solve(LinesFromSample(
-                """
-                ...
-                """));
+        var result = day.Solve(LinesFromSample(input));
 
-        Assert.Equal(-1, result);
+        Assert.Equal(squares, result);
     }
 
     [Fact]
@@ -26,7 +94,7 @@ public class Day03Tests(ILogger<Day03> logger) : DayTestBase
 
         var result = day.Solve(LinesForDay(day));
 
-        Assert.Equal(-1, result);
+        Assert.Equal(303, result);
     }
 
     /*[Fact]
