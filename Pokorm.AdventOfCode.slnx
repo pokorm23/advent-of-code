@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="perf/Pokorm.AdventOfCode.Benchmarks/Pokorm.AdventOfCode.Benchmarks.csproj" />
+  <Project Path="src/Pokorm.AdventOfCode.Cli/Pokorm.AdventOfCode.Cli.csproj" />
+  <Project Path="src/Pokorm.AdventOfCode/Pokorm.AdventOfCode.csproj" />
+  <Project Path="test/Pokorm.AdventOfCode.Tests/Pokorm.AdventOfCode.Tests.csproj" />
+</Solution>
