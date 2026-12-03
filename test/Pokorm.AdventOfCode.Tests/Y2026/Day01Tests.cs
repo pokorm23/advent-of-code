@@ -11,10 +11,30 @@ public class Day01Tests(ILogger<Day01> logger) : DayTestBase
 
         var result = day.Solve(LinesFromSample(
                 """
-                ...
+                57
+                57
+                55
+                57
+                76
+                78
+                57
+                45
+                43
+                78
+                43
+                76
+                43
+                78
+                57
+                45
+                57
+                76
+                43
+                43
+                76
                 """));
 
-        Assert.Equal(-1, result);
+        Assert.Equal(186276, result);
     }
 
     [Fact]

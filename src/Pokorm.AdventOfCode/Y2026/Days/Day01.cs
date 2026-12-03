@@ -7,7 +7,12 @@ public class Day01(ILogger<Day01> logger)
     {
         var data = Parse(lines);
 
-        var result = 0;
+        var counts = data.Ids.GroupBy(x => x)
+                         .OrderByDescending(x => x.Count())
+                         .Take(3)
+                         .ToList();
+        
+        var result = counts.Aggregate(1, (a,b) => a*b.Key);
 
         return result;
     }
@@ -23,10 +28,12 @@ public class Day01(ILogger<Day01> logger)
 
     static DayData Parse(string[] lines)
     {
-        return new DayData();
+        var ids = lines.Select(x => int.Parse(x));
+        
+        return new DayData(ids.ToList());
     }
 
-    record DayData()
+    record DayData(IReadOnlyCollection<int> Ids)
     {
 
     }
