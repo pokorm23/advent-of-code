@@ -31,17 +31,18 @@ public class Day02Tests(ILogger<Day02> logger) : DayTestBase
         Assert.Equal(3337, result);
     }
 
-    /*[Fact]
-    public void PartTwo_1()
+    [Theory]
+    [InlineData("rybryb", 32)]
+    [InlineData("vrvbvg", 33)]
+    [InlineData("groovyyoyo", 55)]
+    [InlineData("roygbvroygbvroygbv", 103)]
+    public void PartTwo_1(string input, int expected)
     {
         var day = new Day02(logger);
 
-        var result = day.SolveBonus(LinesFromSample(
-                """
-                ...
-                """));
+        var result = day.SolveBonus(LinesFromSample(input));
 
-        Assert.Equal(-1, result);
+        Assert.Equal(expected, result);
     }
 
     [Fact]
@@ -53,6 +54,6 @@ public class Day02Tests(ILogger<Day02> logger) : DayTestBase
 
         var result = day.SolveBonus(LinesForDay(day));
 
-        Assert.Equal(-1, result);
-    }*/
+        Assert.Equal(5539, result);
+    }
 }

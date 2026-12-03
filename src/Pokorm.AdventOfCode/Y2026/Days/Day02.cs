@@ -12,8 +12,6 @@ public class Day02(ILogger<Day02> logger)
         foreach (var i in data.Ins)
         {
             state = state.Advance(i);
-            
-            logger.LogInformation(state.ToString());
         }
 
         var result = state.Distance;
@@ -25,21 +23,61 @@ public class Day02(ILogger<Day02> logger)
     {
         var data = Parse(lines);
 
-        var result = 0;
+        var counts = data.Ins.GroupBy(x => x)
+                         .Select(x => (x.Key, x.Count()))
+                         .ToList();
+
+        var ins = new List<Color>();
+        
+        foreach (var c in Enum.GetValues<Color>()
+                              .OrderBy(x => x is Color.r ? 0 : 1)
+                              .ThenByDescending(x => x))
+        {
+            var count = counts.FirstOrDefault(x => x.Key == c);
+
+            if (count.Item2 == 0)
+            {
+                continue;
+            }
+            
+            ins.AddRange(Enumerable.Repeat(c, count.Item2));
+        }
+
+        var state = new RobotState();
+        
+        foreach (var i in ins)
+        {
+            state = state.Advance(i);
+        }
+
+        var result = state.Distance;
 
         return result;
     }
 
     static DayData Parse(string[] lines)
     {
-        var ins = lines[0].ToCharArray();
+        var ins = lines[0].Select(x => x switch
+        {
+            'r' => Color.r,
+            'o' => Color.o,
+            'y' => Color.y,
+            'g' => Color.g,
+            'b' => Color.b,
+            'v' => Color.v
+        });
         
-        return new DayData(ins);
+        return new DayData(ins.ToArray());
     }
 
-    record DayData(IReadOnlyCollection<char> Ins)
+    record DayData(IReadOnlyCollection<Color> Ins)
     {
 
+    }
+    
+    enum Color
+    {
+        r,o,y,g,b,v
     }
 
     readonly record struct RobotState
@@ -47,9 +85,9 @@ public class Day02(ILogger<Day02> logger)
         public int Location { get; init; }
         public int Distance { get; init; }
 
-        public RobotState Advance(char w)
+        public RobotState Advance(Color w)
         {
-            var all = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
+            var all = Enum.GetValues<Color>();
             var d = 0;
 
             for (var index = this.Location; ; index++)
