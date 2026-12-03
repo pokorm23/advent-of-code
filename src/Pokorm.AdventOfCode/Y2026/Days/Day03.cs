@@ -1,4 +1,6 @@
-﻿namespace Pokorm.AdventOfCode.Y2026.Days;
+﻿using System.Diagnostics;
+
+namespace Pokorm.AdventOfCode.Y2026.Days;
 
 // https://adventofcode.com/2026/day/3
 public class Day03(ILogger<Day03> logger)
@@ -9,6 +11,8 @@ public class Day03(ILogger<Day03> logger)
         var g = data.Grid;
         var s = 0L;
 
+        Debug.Assert(g.Height == g.Width);
+
         foreach (var (c, p) in g.Values)
         {
             if (p != GridPoint.Tree)
@@ -16,23 +20,28 @@ public class Day03(ILogger<Day03> logger)
                 continue;
             }
 
-            var diagC = g.TryGetCoordInDirection(c, Vector.BottomRigth);
-
-            while (diagC is not null)
+            for (var l = 1; ; l++)
             {
-                List<Coord> potencials =
+                var dv = new Vector(l, l);
+                
+                if (g.TryGetCoordInDirection(c, dv) is null)
+                {
+                    break;
+                }
+                
+                List<Vector> dirs =
                 [
-                    diagC.Value,
-                    new (diagC.Value.X, c.Y),
-                    new (c.X, diagC.Value.Y)
+                    dv,
+                    new (0, l),
+                    new (l, 0)
                 ];
 
-                if (potencials.All(cc => g.Values[cc] == GridPoint.Tree))
+                var potencials = dirs.Select(x => g.TryGetCoordInDirection(c, x)).ToList();
+
+                if (potencials.All(cc => cc is not null && g.Values[cc.Value] == GridPoint.Tree))
                 {
                     s++;
                 }
-
-                diagC = g.TryGetCoordInDirection(diagC.Value, Vector.BottomRigth);
             }
         }
 
