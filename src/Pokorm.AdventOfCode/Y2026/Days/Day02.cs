@@ -64,7 +64,8 @@ public class Day02(ILogger<Day02> logger)
             'y' => Color.y,
             'g' => Color.g,
             'b' => Color.b,
-            'v' => Color.v
+            'v' => Color.v,
+            _ => throw new InvalidOperationException()
         });
         
         return new DayData(ins.ToArray());
