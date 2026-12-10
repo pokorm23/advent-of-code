@@ -35,17 +35,30 @@ public class Day04Tests(ILogger<Day04> logger) : DayTestBase
         Assert.Equal(7904, result);
     }
 
-    /*[Fact]
+    [Fact]
     public void PartTwo_1()
     {
         var day = new Day04(logger);
 
         var result = day.SolveBonus(LinesFromSample(
                 """
-                ...
+                rro??
+                ?g
+                ?g???
+                ??r?????
+                ??g?
+                ??
+                yy?v?o
+                ???v
+                b?g??
+                ?y??v?or
+                ????r?o
+                ??
+                ?????
+                ?r??v?r
                 """));
 
-        Assert.Equal(-1, result);
+        Assert.Equal(16, result);
     }
 
     [Fact]
@@ -57,8 +70,8 @@ public class Day04Tests(ILogger<Day04> logger) : DayTestBase
 
         var result = day.SolveBonus(LinesForDay(day));
 
-        Assert.Equal(-1, result);
-    }*/
+        Assert.Equal(1613, result);
+    }
     
     [Fact]
     public void CreatePatterns1()
@@ -125,10 +138,21 @@ public class Day04Tests(ILogger<Day04> logger) : DayTestBase
     }
     
     [Theory]
+    [InlineData("b", "v", false)]
+    [InlineData("o??v", "o??y", false)]
+    [InlineData("o??v", "o???", true)]
+    [InlineData("o??v", "o??", true)]
+    public void Barcode_EqualsSematically(string b, string f, bool expected)
+    {
+        Assert.Equal(expected, Barcode.Parse(f).EqualsSematically(Barcode.Parse(b)));
+    }
+    
+    [Theory]
     [InlineData("o??v???y", "o", false)]
     [InlineData("o??v???y", "ovy", false)]
     [InlineData("o??v???y", "ooyvo", true)]
     [InlineData("o??v???y", "ovyvo", true)]
+    [InlineData("rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r", "rrovbrgogryybvro", true)]
     public void CanFulfill(string b, string f, bool expected)
     {
         Assert.Equal(expected, FullBarcode.Parse(f).CanFulfill(Barcode.Parse(b)));
@@ -146,5 +170,21 @@ public class Day04Tests(ILogger<Day04> logger) : DayTestBase
         var day = new Day04(logger);
 
         Assert.Equal(expected, day.GetInstructionCount(Barcode.Parse(b)));
+        Assert.Equal(expected, day.GetInstructionCount(Barcode.Parse(b)));
+    }
+    
+    [Theory]
+    [InlineData("rgbrgbrgbr", 3)]
+    [InlineData("?rv", 2)]
+    [InlineData("o??v???y", 5)]
+    [InlineData("??bg?v??", 4)]
+    [InlineData("??b?????", 1)]
+    [InlineData("???", 1)]
+    [InlineData("rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r", 16)]
+    public void GetInstructionCountFast(string b, int expected)
+    {
+        var day = new Day04(logger);
+
+        Assert.Equal(expected, day.GetInstructionCountFast(Barcode.Parse(b)));
     }
 }

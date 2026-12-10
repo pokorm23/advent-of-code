@@ -1,4 +1,5 @@
 ﻿using System.Collections.Frozen;
+using System.Collections.Immutable;
 
 namespace Pokorm.AdventOfCode.Y2026.Days;
 
@@ -51,6 +52,39 @@ public class Day04(ILogger<Day04> logger)
         return result;
     }
 
+    public int GetInstructionCountFast(Barcode barcode)
+    {
+        if (barcode.UniqueCount is 1 or 0)
+        {
+            return 1;
+        }
+
+    steps: for (var i = 0; i < barcode.TotalCount; i++)
+        {
+            var patternLenght = i + 1;
+
+            var barcodeChunks = barcode.Chunk(patternLenght).ToImmutableList();
+            
+            for (var j = 0; j < barcodeChunks.Count; j++)
+            {
+                for (var k = j + 1; k < barcodeChunks.Count; k++)
+                {
+                    var a = barcodeChunks[j];
+                    var b = barcodeChunks[k];
+                    
+                    if (!a.EqualsSematically(b))
+                    {
+                        continue steps;
+                    }
+                }    
+            }
+            
+            return patternLenght;
+        }
+
+        return barcode.TotalCount;
+    }
+    
     public IEnumerable<FullBarcode> CreatePatterns(int patternLenght, Barcode barcode, IReadOnlyCollection<FullBarcode> lastPatterns)
     {
         var selectedColor = barcode.Raw.Span[patternLenght - 1];
@@ -114,9 +148,16 @@ public class Day04(ILogger<Day04> logger)
 
     public long SolveBonus(string[] lines)
     {
-        var data = Parse(lines);
+        var realBarcode = string.Join("", lines);
+        
+        var data = Parse([realBarcode]);
 
         var result = 0;
+        
+        foreach (var barcode in data.Barcodes)
+        {
+            result += GetInstructionCountFast(barcode);
+        }
 
         return result;
     }
@@ -144,8 +185,29 @@ public class Day04(ILogger<Day04> logger)
         public const char Unknown = '?';
     }
 
-    public struct Barcode
+    public struct Barcode : IEquatable<Barcode>
     {
+        public bool EqualsSematically(Barcode other)
+        {
+            var lenght = Math.Min(other.Raw.Length, this.Raw.Length);
+
+            for (var i = 0; i < lenght; i++)
+            {
+                if (!(this.Raw.Span[i] == other.Raw.Span[i] || this.Raw.Span[i] == '?' || other.Raw.Span[i] == '?'))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        public bool Equals(Barcode other) => this.Raw.Span.SequenceEqual(other.Raw.Span);
+
+        public override bool Equals(object? obj) => obj is Barcode other && Equals(other);
+
+        public override int GetHashCode() => this.Raw.GetHashCode();
+
         public static Barcode Parse(string line) => new (line.Trim().AsMemory());
 
         public override string ToString() => this.Raw.ToString();
@@ -204,6 +266,11 @@ public class Day04(ILogger<Day04> logger)
             var result = this.Raw.ToArray()[length..];
 
             return new Barcode(result.AsMemory());
+        }
+
+        public IEnumerable<Barcode> Chunk(int patternLenght)
+        {
+            return this.Raw.ToArray().Chunk(patternLenght).Select(x => new Barcode(x));
         }
     }
 
