@@ -9,7 +9,7 @@ sed -i "s/https:\/\/adventofcode.com\/$year\/day\/$num/https:\/\/adventofcode.co
 PUZZLE_URL="https://adventofcode.com/$year/day/$1/input"
 PUZZLE_FILE="src/Pokorm.AdventOfCode/Y$year/Inputs/$num.txt"
 
-source .env
+source "./.env"
 
 curl "${PUZZLE_URL}" -H "cookie: session=${AOC_SESSION_COOKIE}" -o "${PUZZLE_FILE}"
 
